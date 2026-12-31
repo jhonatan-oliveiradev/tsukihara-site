@@ -263,6 +263,13 @@ export function useHeroTimeline(rootRef: RefObject<HTMLElement | null>) {
           },
         });
 
+    // Ambient loops only earn their frames while the hero is on screen.
+    const loops = [...ambientTweens, ...petalTweens];
+    const visibility = new IntersectionObserver(([entry]) => {
+      loops.forEach((tween) => tween.paused(!entry.isIntersecting));
+    });
+    if (loops.length) visibility.observe(root);
+
     let removePointerListeners: (() => void) | undefined;
     if (!reduced && !mobile) {
       const pointerTargets = q("[data-hero-plane]").map((plane) => {
@@ -305,6 +312,7 @@ export function useHeroTimeline(rootRef: RefObject<HTMLElement | null>) {
 
     return () => {
       if (refreshFrame !== undefined) window.cancelAnimationFrame(refreshFrame);
+      visibility.disconnect();
       removePointerListeners?.();
       trigger?.kill();
       timeline.kill();
