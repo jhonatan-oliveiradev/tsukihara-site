@@ -52,7 +52,7 @@ export function RememberGateway({ locale }: RememberGatewayProps) {
       <div className="ix-remember-gateway__frame" aria-hidden="true" />
 
       <div className="ix-remember-gateway__content">
-        <div className="ix-remember-gateway__eyebrow" data-reveal>
+        <div className="ix-remember-gateway__eyebrow" data-reveal="seam">
           <span className="ix-remember-gateway__sigil" aria-hidden="true" />
           <span>{copy.eyebrow}</span>
           <i aria-hidden="true" />
@@ -60,7 +60,7 @@ export function RememberGateway({ locale }: RememberGatewayProps) {
 
         <div className="ix-remember-gateway__title" data-reveal>
           <span className="ix-remember-gateway__word" aria-hidden="true">
-            REMEMBER
+            <span>REMEMBER</span>
           </span>
           <h2>{copy.title}</h2>
           <p lang="ja">{copy.titleJp}</p>

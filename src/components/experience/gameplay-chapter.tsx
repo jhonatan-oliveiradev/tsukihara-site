@@ -29,7 +29,7 @@ export function GameplayChapter({ locale }: GameplayChapterProps) {
 
   return (
     <section id="gameplay" ref={rootRef} data-section className="ix-gameplay">
-      <div className="ix-gameplay__intro" data-reveal>
+      <div className="ix-gameplay__intro">
         <div className="ix-section-label">
           <span>{copy.eyebrow}</span>
           <i />
@@ -45,7 +45,7 @@ export function GameplayChapter({ locale }: GameplayChapterProps) {
               delay={90}
             />
           </h2>
-          <p>{copy.intro}</p>
+          <p data-reveal>{copy.intro}</p>
         </div>
       </div>
 
@@ -246,13 +246,12 @@ export function GameplayChapter({ locale }: GameplayChapterProps) {
       <section
         className="ix-gameplay-reel"
         aria-label={locale === "pt" ? "Registro de combate" : "Combat reel"}
-        data-reveal
       >
         <div className="ix-gameplay-reel__meta">
           <span>COMBAT REEL / FIELD FOOTAGE</span>
           <small>2.5D · ACTION · EXPLORATION</small>
         </div>
-        <div className="ix-gameplay-reel__frame">
+        <div className="ix-gameplay-reel__frame" data-reveal="aperture">
           <video autoPlay muted loop playsInline preload="metadata">
             <source src="/assets_hq/video_battle.mp4" type="video/mp4" />
           </video>
@@ -263,7 +262,7 @@ export function GameplayChapter({ locale }: GameplayChapterProps) {
         </div>
       </section>
 
-      <div className="ix-gameplay__closing" data-reveal>
+      <div className="ix-gameplay__closing">
         <div className="ix-gameplay__closing-visual" aria-hidden="true">
           <Image
             src={gameplayAssets.closing}
@@ -274,7 +273,7 @@ export function GameplayChapter({ locale }: GameplayChapterProps) {
           />
           <div />
         </div>
-        <div className="ix-gameplay__closing-copy">
+        <div className="ix-gameplay__closing-copy" data-reveal="sequence">
           <h3>
             <JpRevealText
               jp={copy.closing.titleJp}

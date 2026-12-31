@@ -79,7 +79,7 @@ function BossStage({ boss, index, locale }: { boss: BossRecord; index: number; l
         )}
       </div>
 
-      <div className="ix-boss-stage__copy">
+      <div key={boss.id} className="ix-boss-stage__copy ix-state-in">
         <span className="ix-boss-stage__entry">
           {boss.classified ? "RECORD CLASSIFIED" : `ENTITY ${String(index + 1).padStart(2, "0")}`}
         </span>
@@ -214,8 +214,10 @@ export function BestiaryBossesChapter({ locale }: { locale: Locale }) {
             </span>
             <strong>UNSTABLE</strong>
           </div>
-          <h3>{activeSpecimen.name}</h3>
-          <dl>
+          <h3 key={`${activeSpecimen.id}-name`} className="ix-state-in">
+            {activeSpecimen.name}
+          </h3>
+          <dl key={`${activeSpecimen.id}-facts`} className="ix-state-in">
             <div>
               <dt>REALM</dt>
               <dd>{activeSpecimen.realm}</dd>
@@ -229,7 +231,9 @@ export function BestiaryBossesChapter({ locale }: { locale: Locale }) {
               <dd>{activeSpecimen.threat}</dd>
             </div>
           </dl>
-          <p>{activeSpecimen.description}</p>
+          <p key={`${activeSpecimen.id}-copy`} className="ix-state-in">
+            {activeSpecimen.description}
+          </p>
           <div className="ix-bestiary-entry__signal">
             <i />
             <i />

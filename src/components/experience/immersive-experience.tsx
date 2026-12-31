@@ -1,11 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { BestiaryBossesChapter } from "@/components/experience/bestiary-bosses-chapter";
 import { CharacterSpotlight } from "@/components/experience/character-spotlight";
 import { CinematicEpilogue } from "@/components/experience/cinematic-epilogue";
@@ -21,29 +17,32 @@ import { GameplayChapter } from "@/components/experience/gameplay-chapter";
 import { KintsugiChapter } from "@/components/experience/kintsugi-chapter";
 import { KintsugiLunarChapter } from "@/components/experience/kintsugi-lunar-chapter";
 import { MotherMoonChapter } from "@/components/experience/mother-moon-chapter";
+import { scrollDirector } from "@/components/experience/motion/scroll-director";
+import { useStoryMotion } from "@/components/experience/motion/use-story-motion";
 import { NavLabelSwap } from "@/components/experience/nav-label-swap";
 import { RealmAtlas } from "@/components/experience/realm-atlas";
 import { RememberGateway } from "@/components/experience/remember-gateway";
 import { SoundToggle } from "@/components/shared/sound-toggle";
 import { immersiveCopy, type Locale } from "@/content/immersive-copy";
 
-const ImmersiveWorld = dynamic(
-  () => import("@/components/experience/immersive-world").then((module) => module.ImmersiveWorld),
-  { ssr: false },
-);
-
 const AUDIO_VOLUME = 0.12;
 type ExperienceGate = EntryGatewayPhase | "ready";
+
+/** Chapters without their own menu entry keep the entry of the chapter they extend. */
+const navOwner: Record<string, string> = { "world-map": "realms", "kintsugi-lunar": "akari" };
 
 export function ImmersiveExperience() {
   const root = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [locale, setLocale] = useState<Locale>("pt");
   const [gate, setGate] = useState<ExperienceGate>("loading");
   const [muted, setMuted] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("top");
   const copy = immersiveCopy[locale];
+  const activeNav = navOwner[active] ?? active;
   const experienceReady = gate === "ready";
   const experienceVisible = gate === "revealing" || experienceReady;
 
@@ -71,134 +70,48 @@ export function ImmersiveExperience() {
     };
   }, [experienceReady]);
 
+  useStoryMotion(root, { ready: experienceReady, locale, veilRef, onSection: setActive });
+
   useEffect(() => {
-    if (!experienceReady || !root.current) return;
-    gsap.registerPlugin(ScrollTrigger);
+    if (!menuOpen) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = reduced ? null : new Lenis({ lerp: 0.055, smoothWheel: true });
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const desktop = window.matchMedia("(min-width: 981px)");
+    const closeOnDesktop = () => desktop.matches && setMenuOpen(false);
 
-    const raf = (time: number) => lenis?.raf(time * 1000);
-    const updateScrollTrigger = () => ScrollTrigger.update();
-    const resizeLenis = () => lenis?.resize();
+    scrollDirector.hold();
+    window.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      scrollDirector.release();
+      window.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [menuOpen]);
 
-    if (lenis) {
-      lenis.on("scroll", updateScrollTrigger);
-      ScrollTrigger.addEventListener("refresh", resizeLenis);
-      gsap.ticker.add(raf);
-      gsap.ticker.lagSmoothing(0);
+  const followAnchor = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!anchor || anchor.target === "_blank" || anchor.dataset.anchorOwner) return;
+
+    const href = anchor.getAttribute("href") ?? "";
+    if (href === "/remember") {
+      scrollDirector.depart();
+      return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-        if (reduced) return;
-        gsap.fromTo(
-          element,
-          { y: 28, opacity: 0, filter: "blur(8px)" },
-          {
-            y: 0,
-            opacity: 1,
-            filter: "blur(0px)",
-            duration: 1.05,
-            ease: "power3.out",
-            scrollTrigger: { trigger: element, start: "top 91%", once: true },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-section]").forEach((section) => {
-        ScrollTrigger.create({
-          trigger: section,
-          start: "top 55%",
-          end: "bottom 45%",
-          onToggle: ({ isActive }) => isActive && setActive(section.id),
-        });
-      });
-
-      if (reduced) return;
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: ".ix-kintsugi",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1.1,
-          },
-        })
-        .fromTo(
-          "[data-kintsugi-restored]",
-          { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 0% 0 0)", ease: "none" },
-          0.05,
-        )
-        .fromTo(
-          "[data-kintsugi-seam]",
-          { left: "2%", opacity: 0 },
-          { left: "99%", opacity: 1, ease: "none" },
-          0.05,
-        )
-        .fromTo("[data-kintsugi-line]", { scaleY: 0.04 }, { scaleY: 1, ease: "none" }, 0.12);
-
-      gsap.fromTo(
-        "[data-character-stage]",
-        { yPercent: 8 },
-        {
-          yPercent: -5,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".ix-character-spotlight",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.3,
-          },
-        },
-      );
-
-      gsap.utils.toArray<HTMLElement>("[data-pillar]").forEach((pillar) => {
-        const line = pillar.querySelector<HTMLElement>(".ix-pillar-index i");
-        if (!line) return;
-        gsap.fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "power2.out",
-            scrollTrigger: { trigger: pillar, start: "top 82%", end: "top 56%", scrub: 0.7 },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-scroll-kanji]").forEach((kanji, index) => {
-        gsap.fromTo(
-          kanji,
-          { yPercent: index % 2 ? -7 : 7 },
-          {
-            yPercent: index % 2 ? 8 : -8,
-            ease: "none",
-            scrollTrigger: {
-              trigger: kanji.closest("section") ?? kanji,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.25,
-            },
-          },
-        );
-      });
-    }, root);
-
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-
-    return () => {
-      ctx.revert();
-      if (lenis) {
-        lenis.off("scroll", updateScrollTrigger);
-        ScrollTrigger.removeEventListener("refresh", resizeLenis);
-        gsap.ticker.remove(raf);
-        lenis.destroy();
-      }
-    };
-  }, [experienceReady, locale]);
+    const target = href.startsWith("#") ? document.getElementById(href.slice(1)) : null;
+    if (!target) return;
+    event.preventDefault();
+    if (window.location.hash !== href) window.history.pushState(null, "", href);
+    scrollDirector.toElement(target, { focus: true });
+  };
 
   const changeLocale = (next: Locale) => {
     setLocale(next);
@@ -207,6 +120,10 @@ export function ImmersiveExperience() {
 
   const enter = (withSound: boolean) => {
     const audio = audioRef.current;
+    // Deep links (such as leaving REMEMBER) are staged behind the curtains, before they open.
+    const { hash } = window.location;
+    const deepLink = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (deepLink) scrollDirector.toElement(deepLink);
     setGate("revealing");
     setMuted(!withSound);
 
@@ -243,7 +160,7 @@ export function ImmersiveExperience() {
   ] as const;
 
   return (
-    <div ref={root} className="ix-shell ix-overhaul-shell">
+    <div ref={root} className="ix-shell ix-overhaul-shell" onClickCapture={followAnchor}>
       {gate !== "ready" && (
         <CinematicPreloader
           phase={gate}
@@ -260,7 +177,6 @@ export function ImmersiveExperience() {
         className={experienceVisible ? "ix-experience-layer is-visible" : "ix-experience-layer"}
         aria-hidden={!experienceReady}
       >
-        <ImmersiveWorld />
         <div className="ix-vignette" aria-hidden="true" />
         <div className="ix-grain" aria-hidden="true" />
         <FallingSakura />
@@ -273,16 +189,22 @@ export function ImmersiveExperience() {
           </Link>
           <nav className="ix-nav" aria-label="Main navigation">
             {nav.map(([id, label, jp]) => (
-              <Link key={id} href={`#${id}`} className={active === id ? "is-active" : ""}>
+              <Link
+                key={id}
+                href={`#${id}`}
+                className={activeNav === id ? "is-active" : ""}
+                aria-current={activeNav === id ? "location" : undefined}
+              >
                 <NavLabelSwap primary={label} secondary={jp} />
               </Link>
             ))}
           </nav>
           <div className="ix-header-actions">
-            <div className="ix-language" aria-label={copy.languageLabel}>
+            <div className="ix-language" role="group" aria-label={copy.languageLabel}>
               <button
                 type="button"
                 className={locale === "pt" ? "is-active" : ""}
+                aria-pressed={locale === "pt"}
                 onClick={() => changeLocale("pt")}
               >
                 PT
@@ -291,6 +213,7 @@ export function ImmersiveExperience() {
               <button
                 type="button"
                 className={locale === "en" ? "is-active" : ""}
+                aria-pressed={locale === "en"}
                 onClick={() => changeLocale("en")}
               >
                 EN
@@ -306,8 +229,10 @@ export function ImmersiveExperience() {
               REMEMBER
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               className="ix-menu"
+              aria-controls="story-menu"
               onClick={() => setMenuOpen((value) => !value)}
               aria-expanded={menuOpen}
             >
@@ -316,27 +241,36 @@ export function ImmersiveExperience() {
           </div>
         </header>
 
-        {menuOpen && (
-          <div className="ix-mobile-menu">
-            {nav.map(([id, label, jp], index) => (
-              <Link key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-                <span>0{index + 1}</span>
-                <b>{label}</b>
-                <small lang="ja">{jp}</small>
-              </Link>
-            ))}
-            <Link
-              href="/remember"
-              className="ix-mobile-menu__remember"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>06</span>
-              <b>REMEMBER</b>
+        <div
+          className="ix-menu-scrim"
+          data-open={menuOpen || undefined}
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+        <div
+          id="story-menu"
+          className="ix-mobile-menu"
+          data-open={menuOpen || undefined}
+          inert={!menuOpen}
+        >
+          {nav.map(([id, label, jp], index) => (
+            <Link key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+              <span>0{index + 1}</span>
+              <b>{label}</b>
+              <small lang="ja">{jp}</small>
             </Link>
-          </div>
-        )}
+          ))}
+          <Link
+            href="/remember"
+            className="ix-mobile-menu__remember"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>06</span>
+            <b>REMEMBER</b>
+          </Link>
+        </div>
 
-        <main className="ix-story ix-story-overhaul">
+        <main className="ix-story ix-story-overhaul" inert={menuOpen}>
           <CinematicHero copy={copy} locale={locale} />
           <KintsugiChapter copy={copy} locale={locale} />
           <RealmAtlas copy={copy} locale={locale} />
@@ -350,6 +284,9 @@ export function ImmersiveExperience() {
           <ExperiencePillars copy={copy} locale={locale} />
           <CinematicEpilogue copy={copy} locale={locale} />
         </main>
+        <div ref={veilRef} className="ix-travel-veil" aria-hidden="true">
+          <i />
+        </div>
       </div>
     </div>
   );

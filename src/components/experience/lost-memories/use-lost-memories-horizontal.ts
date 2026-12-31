@@ -3,6 +3,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scrollDirector } from "@/components/experience/motion/scroll-director";
 
 const FALLBACK_HEADER_HEIGHT = 72;
 
@@ -65,11 +66,16 @@ export function useLostMemoriesHorizontal(rootRef: RefObject<HTMLElement | null>
               panel.getBoundingClientRect().left - track.getBoundingClientRect().left;
             const panelProgress = Math.min(1, Math.max(0, panelOffset / distance));
             const targetScroll = trigger.start + (trigger.end - trigger.start) * panelProgress;
-            window.scrollTo({ top: targetScroll, behavior: "smooth" });
+            scrollDirector.to(targetScroll);
           };
 
+          // Panels sit side by side here, so this chapter translates the anchor by itself.
+          anchor.dataset.anchorOwner = "archive";
           anchor.addEventListener("click", onClick);
-          anchorListeners.push(() => anchor.removeEventListener("click", onClick));
+          anchorListeners.push(() => {
+            delete anchor.dataset.anchorOwner;
+            anchor.removeEventListener("click", onClick);
+          });
         });
 
       window.addEventListener("resize", syncViewportMetrics, { passive: true });

@@ -1,14 +1,12 @@
+/*
+ * Eased travel belongs to scroll-director.ts. A native smooth behavior here would run
+ * against Lenis and turn "back" into a sweep across every pinned chapter.
+ * Chapters are full-bleed under the header, so only nested panels keep a margin.
+ */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  scroll-behavior: auto;
 }
 
-:where(section[id], [data-section][id], #top) {
+:where([id^="archive-"]) {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
