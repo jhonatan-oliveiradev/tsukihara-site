@@ -18,8 +18,8 @@ jobs:
       - run: npm run build
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Start production server
-        run: npm start -- --hostname 0.0.0.0 > /tmp/gameplay-next.log 2>&1 &
+      - name: Start static production runtime
+        run: bash deploy/start-static-qa.sh
       - name: Capture gameplay chapter
         run: |
           cat > gameplay-visual.mjs <<'EOF'

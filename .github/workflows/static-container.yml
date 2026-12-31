@@ -1,5 +1,7 @@
-name: Build static container (manual)
+name: Build static container
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish:
@@ -39,7 +41,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/__nx_missing__)" = 404
           docker image inspect --format 'Runtime image bytes: {{.Size}}' "$IMAGE"
       - name: Publish verified image when expressly selected
-        if: ${{ inputs.publish }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

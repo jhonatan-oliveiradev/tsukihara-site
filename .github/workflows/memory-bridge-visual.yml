@@ -18,15 +18,8 @@ jobs:
       - run: npm run build
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Start production server
-        run: |
-          npm run start -- -p 3000 > /tmp/tsukihara-memory.log 2>&1 &
-          for i in {1..60}; do
-            if curl -fsS http://127.0.0.1:3000 >/dev/null; then exit 0; fi
-            sleep 1
-          done
-          cat /tmp/tsukihara-memory.log
-          exit 1
+      - name: Start static production runtime
+        run: bash deploy/start-static-qa.sh
       - name: Capture memory bridge and Kintsugi handoff
         run: |
           mkdir -p qa/memory-bridge
