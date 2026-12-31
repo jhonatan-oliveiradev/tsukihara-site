@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { getRevealTokens } from "@/components/shared/jp-reveal-tokens";
 
-const glyphs = "月影刃華神霧鉄夢朱守蝕道火水花夜魂祈";
 const DEFERRED_REVEAL_EVENT = "tsukihara:jp-reveal";
+const GLYPH_STEP_MS = 42;
 
 export type SharedLocale = "pt" | "en";
 
@@ -17,6 +18,11 @@ type JpRevealTextProps = {
   deferred?: boolean;
 };
 
+/** "done" renders the plain copy; otherwise the reveal is at rest (phase null) or shuffling. */
+type RevealFrame = "done" | { settled: number; phase: number | null };
+
+const restingFrame: RevealFrame = { settled: 0, phase: null };
+
 export function JpRevealText({
   jp,
   text,
@@ -28,7 +34,7 @@ export function JpRevealText({
 }: JpRevealTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const frameRef = useRef<number | null>(null);
-  const [display, setDisplay] = useState(jp);
+  const [frame, setFrame] = useState<RevealFrame>(restingFrame);
 
   useEffect(() => {
     const node = ref.current;
@@ -46,45 +52,40 @@ export function JpRevealText({
 
     const resolveImmediately = () => {
       stopFrame();
-      setDisplay(text);
+      setFrame("done");
     };
 
     const animate = () => {
       if (started) return;
       started = true;
-      setDisplay(jp);
 
       if (reduced.matches) {
         resolveImmediately();
         return;
       }
 
+      setFrame(restingFrame);
       timeout = window.setTimeout(() => {
         const start = performance.now();
-        const target = Array.from(text);
+        const length = Array.from(text).length;
+        let lastKey = "";
 
         const tick = (now: number) => {
           const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const settled = Math.floor(target.length * eased);
-          const phase = Math.floor((now - start) / 42);
-
-          const next = target
-            .map((character, index) => {
-              if (/\s/.test(character)) return character;
-              if (index < settled) return character;
-              return glyphs[(index * 7 + phase * 3 + locale.length) % glyphs.length];
-            })
-            .join("");
-
-          setDisplay(next);
-
-          if (progress < 1) {
-            frameRef.current = requestAnimationFrame(tick);
-          } else {
-            setDisplay(text);
-            frameRef.current = null;
+          if (progress >= 1) {
+            resolveImmediately();
+            return;
           }
+
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const settled = Math.floor(length * eased);
+          const phase = Math.max(0, Math.floor((now - start) / GLYPH_STEP_MS));
+          const key = `${settled}:${phase}`;
+          if (key !== lastKey) {
+            lastKey = key;
+            setFrame({ settled, phase });
+          }
+          frameRef.current = requestAnimationFrame(tick);
         };
 
         frameRef.current = requestAnimationFrame(tick);
@@ -93,7 +94,9 @@ export function JpRevealText({
 
     const onDeferredReveal = () => animate();
 
-    if (deferred) {
+    if (reduced.matches) {
+      animate();
+    } else if (deferred) {
       node.addEventListener(DEFERRED_REVEAL_EVENT, onDeferredReveal);
     } else {
       observer = new IntersectionObserver(
@@ -131,7 +134,21 @@ export function JpRevealText({
       data-jp-reveal
       data-jp-reveal-deferred={deferred || undefined}
     >
-      <span aria-hidden="true">{display}</span>
+      <span aria-hidden="true">
+        {frame === "done"
+          ? text
+          : getRevealTokens({ text, jp, ...frame }).map((token, index) => (
+              <Fragment key={index}>
+                {token.settled}
+                {token.pending && (
+                  <span className="jp-reveal-pending">
+                    <span>{token.pending}</span>
+                    <i>{token.glyphs}</i>
+                  </span>
+                )}
+              </Fragment>
+            ))}
+      </span>
     </span>
   );
 }

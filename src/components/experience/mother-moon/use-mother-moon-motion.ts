@@ -49,11 +49,11 @@ export function useMotherMoonMotion(rootRef: RefObject<HTMLElement | null>) {
       gsap.utils.toArray<HTMLElement>("[data-mm-title-block]").forEach((title) => {
         gsap.fromTo(
           title,
-          { opacity: 0, y: 18, clipPath: "inset(0 0 42% 0)" },
+          { opacity: 0, y: 18, clipPath: "inset(0% -20% 42% 0%)" },
           {
             opacity: 1,
             y: 0,
-            clipPath: "inset(0 0 0% 0)",
+            clipPath: "inset(0% -20% 0% 0%)",
             duration: 1.2,
             ease: "power3.out",
             scrollTrigger: { trigger: title, start: "top 88%", once: true },
