@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { AkariMosaicPin } from "@/components/experience/akari-mosaic-pin";
+import "@fontsource/cinzel/latin-400.css";
+import "@fontsource/cinzel/latin-500.css";
+import "@fontsource/cinzel/latin-600.css";
+import "@fontsource/cinzel/latin-700.css";
 import "./globals.css";
 import "./immersive-v2.css";
 import "./hero-parallax.css";

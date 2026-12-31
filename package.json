@@ -13,12 +13,13 @@
     "test:remember": "node --experimental-strip-types --test src/components/remember/state/remember-reducer.test.mjs src/components/remember/state/remember-progression.test.mjs src/components/remember/state/remember-save.test.mjs src/components/remember/restore/restore-math.test.mjs src/components/remember/restore/restoration-timeline.test.mjs src/components/remember/restore/memory-intro-timeline.test.mjs src/components/remember/restore/memory-restoration-lifecycle.test.mjs src/components/remember/restore/scatter-layout.test.mjs src/components/remember/restore/hanamori-guidance.test.mjs src/components/remember/restore/lunar-focus-policy.test.mjs src/components/remember/results/memory-result.test.mjs src/components/remember/interludes/interlude-01-policy.test.mjs src/components/remember/interludes/interlude-progression.test.mjs src/components/remember/interludes/interlude-flow-contract.test.mjs src/components/remember/audio/remember-audio.test.mjs src/components/remember/content/memory-definitions.test.mjs src/components/remember/archive/archive-policy.test.mjs src/components/remember/system/remember-render-policy.test.mjs src/components/remember/system/scene-transition-policy.test.mjs src/components/remember/system/remember-asset-manifest.test.mjs src/components/remember/system/remember-gamefeel-contract.test.mjs src/components/remember/system/remember-retry-credits-contract.test.mjs src/components/shared/shared-ui.test.mjs"
   },
   "dependencies": {
+    "@fontsource/cinzel": "6.0.1",
     "@paper-design/shaders-react": "^0.0.80",
     "@react-three/drei": "^10.7.6",
     "@react-three/fiber": "^9.4.0",
     "gsap": "^3.13.0",
     "lenis": "^1.3.11",
-    "next": "^16.3.1",
+    "next": "16.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "three": "^0.180.0"
@@ -30,7 +31,7 @@
     "@types/react-dom": "^19.1.9",
     "@types/three": "^0.180.0",
     "eslint": "^9.36.0",
-    "eslint-config-next": "^16.3.1",
+    "eslint-config-next": "16.4.6",
     "postcss": "^8.5.6",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.6.14",
