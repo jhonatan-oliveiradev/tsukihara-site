@@ -1,0 +1,49 @@
+name: Build static container (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Push the verified image to GitHub Container Registry"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/tsukihara-site:sha-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build runtime image off-server
+        run: docker build --pull --tag "$IMAGE" .
+      - name: Smoke test static container
+        run: |
+          set -euo pipefail
+          docker run -d --name nx-static-smoke -p 127.0.0.1:18080:8080 "$IMAGE"
+          trap 'docker rm -f nx-static-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/healthz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18080/healthz
+          curl -fsS http://127.0.0.1:18080/ -o /tmp/home.html
+          curl -fsS http://127.0.0.1:18080/remember -o /tmp/remember.html
+          grep -Fq "REMEMBER" /tmp/remember.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/__nx_missing__)" = 404
+          docker image inspect --format 'Runtime image bytes: {{.Size}}' "$IMAGE"
+      - name: Publish verified image when expressly selected
+        if: ${{ inputs.publish }}
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+          docker logout ghcr.io
