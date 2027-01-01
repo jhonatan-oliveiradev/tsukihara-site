@@ -26,22 +26,22 @@ type GameplayChapterCopy = {
 };
 
 export const gameplayAssets = {
-  explore: "/assets/exploration/g01-exploration-hanamori-overview-alt.png",
-  revealBefore: "/assets/exploration/g02-hidden-path-default.png",
-  revealAfter: "/assets/level-design/g03-hidden-path-revealed.png",
-  revealAfterAlt: "/assets/exploration/g03-hidden-path-revealed-alt.png",
-  restoreBefore: "/assets/level-design/g04-restore-before.png",
-  restoreAfter: "/assets/level-design/g05-restore-after.png",
-  traverse: "/assets/level-design/g06-spirit-bridge-traverse.png",
-  combat: "/assets/level-design/g07-combat-common-enemy.png",
-  combatShift: "/assets/exploration/g08-enemy-phase-shift.png",
-  boss: "/assets/level-design/g09-boss-encounter.png",
-  bossAlt: "/assets/exploration/g09-boss-encounter-alt.png",
-  combatFx: "/assets/exploration/g10-combat-fx.png",
-  environmentFx: "/assets/exploration/g11-environment-fx.png",
-  closing: "/assets/exploration/g12-gameplay-closing-key-visual.png",
-  kintsugiBefore: "/assets/level-design/g01-before-kitsugi-lunar.png",
-  kintsugiAfter: "/assets/level-design/g01-after-kitsugi-lunar.png",
+  explore: "/assets/exploration/g01-exploration-hanamori-overview-alt.webp",
+  revealBefore: "/assets/exploration/g02-hidden-path-default.webp",
+  revealAfter: "/assets/level-design/g03-hidden-path-revealed.webp",
+  revealAfterAlt: "/assets/exploration/g03-hidden-path-revealed-alt.webp",
+  restoreBefore: "/assets/level-design/g04-restore-before.webp",
+  restoreAfter: "/assets/level-design/g05-restore-after.webp",
+  traverse: "/assets/level-design/g06-spirit-bridge-traverse.webp",
+  combat: "/assets/level-design/g07-combat-common-enemy.webp",
+  combatShift: "/assets/exploration/g08-enemy-phase-shift.webp",
+  boss: "/assets/level-design/g09-boss-encounter.webp",
+  bossAlt: "/assets/exploration/g09-boss-encounter-alt.webp",
+  combatFx: "/assets/exploration/g10-combat-fx.webp",
+  environmentFx: "/assets/exploration/g11-environment-fx.webp",
+  closing: "/assets/exploration/g12-gameplay-closing-key-visual.webp",
+  kintsugiBefore: "/assets/level-design/g01-before-kitsugi-lunar.webp",
+  kintsugiAfter: "/assets/level-design/g01-after-kitsugi-lunar.webp",
 } as const;
 
 export const gameplayChapterCopy: Record<GameplayLocale, GameplayChapterCopy> = {

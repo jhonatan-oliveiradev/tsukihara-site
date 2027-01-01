@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useRef } from "react";
 import { JpRevealText } from "@/components/experience/jp-reveal-text";
 import { useGameplayChapterTimeline } from "@/components/experience/gameplay/use-gameplay-chapter-timeline";

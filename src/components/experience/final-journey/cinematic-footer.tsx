@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import Link from "next/link";
 import { FinalMoonEasterEgg } from "@/components/experience/final-journey/final-moon-easter-egg";
 import type { FinalJourneyCopy } from "@/content/final-journey";

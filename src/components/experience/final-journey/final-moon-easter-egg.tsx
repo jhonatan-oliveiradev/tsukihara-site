@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useEffect, useRef, useState } from "react";
 import { finalJourneyAssets } from "@/content/final-journey";
 

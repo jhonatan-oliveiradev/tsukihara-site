@@ -30,18 +30,18 @@ export type BossRecord = {
 };
 
 export const bestiaryAssets: Record<BestiaryAssetCode, string> = {
-  B01: "/07-bestiary/mobs/b01-yokai-fractured.png",
-  B02: "/07-bestiary/mobs/b02-lunar-guardian-corrupted.png",
-  B03: "/07-bestiary/mobs/b03-kurogane-liturgical-machine.png",
-  B04: "/07-bestiary/mobs/b04-mizukyo-echo.png",
-  B05: "/07-bestiary/mobs/b05-yoru-predator.png",
-  B06: "/07-bestiary/mobs/b06-gekkai-aberration.png",
-  B07: "/07-bestiary/bosses/b07-emperor-faceless.png",
-  B08: "/07-bestiary/bosses/b08-kaien-aramasa.png",
-  B09: "/07-bestiary/bosses/b09-yume.png",
-  B10: "/07-bestiary/bosses/b10-lady-tsukino-teaser.png",
-  B11: "/07-bestiary/vfx/b11-bestiary-silhouettes.png",
-  B12: "/07-bestiary/vfx/b12-bestiary-fx-overlay.png",
+  B01: "/07-bestiary/mobs/b01-yokai-fractured.webp",
+  B02: "/07-bestiary/mobs/b02-lunar-guardian-corrupted.webp",
+  B03: "/07-bestiary/mobs/b03-kurogane-liturgical-machine.webp",
+  B04: "/07-bestiary/mobs/b04-mizukyo-echo.webp",
+  B05: "/07-bestiary/mobs/b05-yoru-predator.webp",
+  B06: "/07-bestiary/mobs/b06-gekkai-aberration.webp",
+  B07: "/07-bestiary/bosses/b07-emperor-faceless.webp",
+  B08: "/07-bestiary/bosses/b08-kaien-aramasa.webp",
+  B09: "/07-bestiary/bosses/b09-yume.webp",
+  B10: "/07-bestiary/bosses/b10-lady-tsukino-teaser.webp",
+  B11: "/07-bestiary/vfx/b11-bestiary-silhouettes.webp",
+  B12: "/07-bestiary/vfx/b12-bestiary-fx-overlay.webp",
 };
 
 export const bestiaryCopy: Record<

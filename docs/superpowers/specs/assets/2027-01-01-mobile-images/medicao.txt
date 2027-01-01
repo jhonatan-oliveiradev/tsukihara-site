@@ -1,0 +1,14 @@
+orig 1440 portal 12.4s 72.8MB
+final 1440 portal 2.8s 16.5MB
+final 1440 portal 2.5s 14.6MB
+orig 1440 portal 11.9s 71.1MB
+orig 390 portal 27.5s 65.0MB
+final 390 portal 3.6s 8.9MB
+final 390 portal 3.2s 7.6MB
+orig 390 portal 27.6s 65.0MB
+orig 1440 portal 20.5s 83.5MB
+final 1440 portal 2.8s 16.5MB
+orig 390 portal 27.5s 65.1MB
+final 390 portal 3.5s 8.5MB
+orig pagina 1440 163 337.4MB
+orig pagina 390 145 301.9MB

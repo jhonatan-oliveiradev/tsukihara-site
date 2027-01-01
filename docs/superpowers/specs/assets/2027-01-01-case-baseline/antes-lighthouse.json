@@ -1,0 +1,118 @@
+{
+  "mobile": {
+    "mediana": {
+      "performance": 35,
+      "accessibility": 100,
+      "best-practices": 96,
+      "seo": 100,
+      "fcp_s": 1.7,
+      "lcp_s": 16.62,
+      "speed_index_s": 84.63,
+      "tbt_ms": 4116,
+      "cls": 0.006,
+      "peso_mb": 187.2
+    },
+    "execucoes": [
+      {
+        "quando": "2027-01-01T13:51:06.452Z",
+        "versao": "13.9.1",
+        "performance": 35,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100,
+        "fcp_s": 1.7,
+        "lcp_s": 16.62,
+        "speed_index_s": 74.39,
+        "tbt_ms": 4116,
+        "cls": 0.006,
+        "peso_mb": 187.2
+      },
+      {
+        "quando": "2027-01-01T13:51:50.276Z",
+        "versao": "13.9.1",
+        "performance": 36,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100,
+        "fcp_s": 1.44,
+        "lcp_s": 16.37,
+        "speed_index_s": 84.63,
+        "tbt_ms": 2978,
+        "cls": 0,
+        "peso_mb": 187.2
+      },
+      {
+        "quando": "2027-01-01T13:52:34.275Z",
+        "versao": "13.9.1",
+        "performance": 34,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100,
+        "fcp_s": 1.73,
+        "lcp_s": 16.66,
+        "speed_index_s": 88.02,
+        "tbt_ms": 4480,
+        "cls": 0.006,
+        "peso_mb": 187.2
+      }
+    ]
+  },
+  "desktop": {
+    "mediana": {
+      "performance": 69,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "fcp_s": 0.66,
+      "lcp_s": 0.66,
+      "speed_index_s": 17.59,
+      "tbt_ms": 496,
+      "cls": 0.009,
+      "peso_mb": 192.3
+    },
+    "execucoes": [
+      {
+        "quando": "2027-01-01T13:51:31.056Z",
+        "versao": "13.9.1",
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_s": 0.39,
+        "lcp_s": 0.39,
+        "speed_index_s": 16.86,
+        "tbt_ms": 496,
+        "cls": 0.008,
+        "peso_mb": 192.3
+      },
+      {
+        "quando": "2027-01-01T13:52:10.334Z",
+        "versao": "13.9.1",
+        "performance": 64,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_s": 0.68,
+        "lcp_s": 0.68,
+        "speed_index_s": 17.59,
+        "tbt_ms": 662,
+        "cls": 0.009,
+        "peso_mb": 192.3
+      },
+      {
+        "quando": "2027-01-01T13:52:58.668Z",
+        "versao": "13.9.1",
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "fcp_s": 0.66,
+        "lcp_s": 0.66,
+        "speed_index_s": 19.25,
+        "tbt_ms": 492,
+        "cls": 0.014,
+        "peso_mb": 192.2
+      }
+    ]
+  }
+}

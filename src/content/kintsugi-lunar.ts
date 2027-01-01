@@ -23,62 +23,62 @@ export type KintsugiAssetDefinition = {
 
 export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> = {
   K01: {
-    src: "/akari-details/akari_full_body.png",
+    src: "/akari-details/akari_full_body.webp",
     alt: "Akari em seu estado padrão",
     objectPosition: "50% 50%",
   },
   K02: {
-    src: "/akari-details/akari_exaltada.png",
+    src: "/akari-details/akari_exaltada.webp",
     alt: "Akari em seu estado Kintsugi Lunar",
     objectPosition: "50% 50%",
   },
   K03: {
-    src: "/akari-details/detail_02.png",
+    src: "/akari-details/detail_02.webp",
     alt: "Máscara Kitsune de Akari",
   },
   K04: {
-    src: "/akari-details/detail_03.png",
+    src: "/akari-details/detail_03.webp",
     alt: "Katana de Akari",
   },
   K05: {
-    src: "/ruptura-separador.png",
+    src: "/ruptura-separador.webp",
     alt: "Fissuras do Kintsugi Lunar",
   },
   K06: {
-    src: "/hero-elements/mist-2-after.png",
+    src: "/hero-elements/mist-2-after.webp",
     alt: "Energia do Kintsugi Lunar",
   },
   K07: {
-    src: "/assets_hq/templo-hanamori_2.png",
+    src: "/assets_hq/templo-hanamori_2.webp",
     alt: "Templo de Hanamori fragmentado pelo Eclipse",
   },
   K08: {
-    src: "/assets_hq/templo-hanamori.png",
+    src: "/assets_hq/templo-hanamori.webp",
     alt: "Templo de Hanamori restaurado",
   },
   K09: {
-    src: "/assets_hq/templo-hanamori.png",
+    src: "/assets_hq/templo-hanamori.webp",
     alt: "Akari restaurando uma passagem fragmentada",
   },
   K10: {
-    src: "/assets_hq/mizukyo-cachoeiras.png",
+    src: "/assets_hq/mizukyo-cachoeiras.webp",
     alt: "Uma passagem oculta sendo revelada",
   },
   K11: {
-    src: "/assets_hq/kurogane-ruinas.png",
+    src: "/assets_hq/kurogane-ruinas.webp",
     alt: "Estruturas restauradas permitindo travessia",
   },
   K12: {
-    src: "/hero-elements/characters-after.png",
+    src: "/hero-elements/characters-after.webp",
     alt: "Akari em combate sob o Eclipse Carmesim",
   },
   K13: {
-    src: "/akari-details/akari_exaltada.png",
+    src: "/akari-details/akari_exaltada.webp",
     alt: "Akari completamente transformada em Kintsugi Lunar",
     objectPosition: "50% 50%",
   },
   K14: {
-    src: "/assets_hq/Blood_Moon.png",
+    src: "/assets_hq/Blood_Moon.webp",
     alt: "Lua Carmesim",
   },
   K15: {

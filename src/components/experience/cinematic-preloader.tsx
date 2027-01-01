@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useEffect, useRef, useState } from "react";
 import { HERO_ASSETS } from "@/components/experience/hero/constants/hero-scene";
+import { currentImageSource } from "@/components/shared/mobile-image-source";
 
 /** Only what the first frame behind the curtains actually paints. */
 const imageAssets = [
-  "/assets_hq/logotipo.png",
+  "/assets_hq/logotipo.webp",
   HERO_ASSETS.moonBefore,
   HERO_ASSETS.mistBefore,
   HERO_ASSETS.templeBefore,
@@ -70,7 +71,7 @@ export function CinematicPreloader({
             mark();
             resolve();
           };
-          image.src = src;
+          image.src = currentImageSource(src);
         }),
     );
 
@@ -134,7 +135,7 @@ export function CinematicPreloader({
       <div className="ix-gateway-loading" aria-hidden={phase !== "loading"}>
         <div className="ix-gateway-loading-copy">
           <span className="ix-gateway-kicker">月の原 · MEMORY RESTORATION</span>
-          <Image src="/assets_hq/logotipo.png" alt="Tsukihara" width={540} height={300} priority />
+          <Image src="/assets_hq/logotipo.webp" alt="Tsukihara" width={540} height={300} priority />
           <small>記憶を復元しています · RESTAURANDO MEMÓRIAS</small>
         </div>
 
@@ -151,7 +152,7 @@ export function CinematicPreloader({
 
       <div className="ix-gateway-entry" aria-hidden={phase === "loading"}>
         <span className="ix-gateway-kicker">{copy.overline}</span>
-        <Image src="/assets_hq/logotipo.png" alt="Tsukihara" width={560} height={315} priority />
+        <Image src="/assets_hq/logotipo.webp" alt="Tsukihara" width={560} height={315} priority />
         <p>{copy.line}</p>
         <div className="ix-gateway-actions">
           <button

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArchiveRecordViewer } from "@/components/experience/lost-memories/archive-record-viewer";
 import { ArchiveTable } from "@/components/experience/lost-memories/archive-table";

@@ -260,7 +260,7 @@
   isolation: isolate;
   background:
     linear-gradient(180deg, rgb(1 1 2 / 0.04) 0%, rgb(1 1 2 / 0.48) 25%, #010102 79%, #000 100%),
-    url("/11-final/scenes/f03-tsukihara-final-horizon.png") center top / cover no-repeat;
+    url("/11-final/scenes/f03-tsukihara-final-horizon.webp") center top / cover no-repeat;
 }
 
 .ix-final-footer::before {
@@ -682,7 +682,7 @@
     min-height: auto;
     background:
       linear-gradient(180deg, rgb(1 1 2 / 0.35), #010102 24%, #000 100%),
-      url("/11-final/scenes/f03-tsukihara-final-horizon.png") center top / auto 24rem no-repeat;
+      url("/11-final/scenes/f03-tsukihara-final-horizon.webp") center top / auto 24rem no-repeat;
   }
 
   .ix-final-footer::before {
