@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import type { ArchiveRecord, RealmArchiveRecord } from "./lost-memories-types";
 
 type ArchiveRealmRecordsProps = {

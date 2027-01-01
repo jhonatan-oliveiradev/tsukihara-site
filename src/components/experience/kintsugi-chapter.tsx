@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { JpRevealText } from "@/components/experience/jp-reveal-text";
 import { immersiveCopy, type Locale } from "@/content/immersive-copy";
 

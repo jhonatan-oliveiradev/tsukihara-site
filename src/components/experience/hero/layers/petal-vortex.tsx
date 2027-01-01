@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import type { CSSProperties } from "react";
 import { HERO_ASSETS, HERO_PETALS } from "@/components/experience/hero/constants/hero-scene";
 

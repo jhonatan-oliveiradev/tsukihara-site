@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import type { FinalJourneyCopy } from "@/content/final-journey";
 import { finalJourneyAssets } from "@/content/final-journey";
 

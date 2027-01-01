@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { kintsugiAssets, type KintsugiAssetCode } from "@/content/kintsugi-lunar";
 
 const KINTSUGI_ASSET_PATHS: Record<KintsugiAssetCode, string> = {

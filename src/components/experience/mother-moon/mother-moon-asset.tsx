@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { motherMoonAssets, type MotherMoonAssetCode } from "@/content/mother-moon";
 
 type MotherMoonAssetProps = {

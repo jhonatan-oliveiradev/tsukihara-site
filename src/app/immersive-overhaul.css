@@ -297,7 +297,8 @@
 
 .ix-kintsugi-scene,
 .ix-kintsugi-restored,
-.ix-kintsugi-scene > img:not(.ix-kintsugi-lantern):not(.ix-kintsugi-grass) {
+.ix-kintsugi-scene > img:not(.ix-kintsugi-lantern):not(.ix-kintsugi-grass),
+.ix-kintsugi-scene > picture > img:not(.ix-kintsugi-lantern):not(.ix-kintsugi-grass) {
   position: absolute;
   inset: 0;
 }
