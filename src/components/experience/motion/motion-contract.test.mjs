@@ -31,3 +31,12 @@ test("mother moon title mask leaves room for words wider than its measure", () =
   const source = read("../mother-moon/use-mother-moon-motion.ts");
   assert.match(source, /clipPath: "inset\(0% -20% 0% 0%\)"/);
 });
+
+test("no mobile rule turns the story into a scroll container, which would unpin the hero", () => {
+  const source = read("../../../app/immersive-overhaul.css");
+  assert.doesNotMatch(source, /\.ix-story-overhaul \{[^}]*overflow:\s*hidden/);
+});
+
+test("hero timeline is authored in real scroll fractions, not rescaled afterwards", () => {
+  assert.doesNotMatch(read("../hero/hooks/use-hero-timeline.ts"), /timeline\.duration\(/);
+});

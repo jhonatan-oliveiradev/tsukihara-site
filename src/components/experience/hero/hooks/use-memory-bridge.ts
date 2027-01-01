@@ -171,7 +171,7 @@ export function useMemoryBridge(rootRef: RefObject<HTMLElement | null>) {
       trigger: root,
       start: () => getScrollBounds(0.7).start,
       end: () => getScrollBounds(0.7).end,
-      scrub: 1.1,
+      scrub: 0.35,
       animation: timeline,
       invalidateOnRefresh: true,
     });
