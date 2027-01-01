@@ -45,7 +45,7 @@ export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> 
     alt: "Fissuras do Kintsugi Lunar",
   },
   K06: {
-    src: "/hero-elements/mist-2-after.png",
+    src: "/hero-elements/mist-2-after.webp",
     alt: "Energia do Kintsugi Lunar",
   },
   K07: {
@@ -69,7 +69,7 @@ export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> 
     alt: "Estruturas restauradas permitindo travessia",
   },
   K12: {
-    src: "/hero-elements/characters-after.png",
+    src: "/hero-elements/characters-after.webp",
     alt: "Akari em combate sob o Eclipse Carmesim",
   },
   K13: {
