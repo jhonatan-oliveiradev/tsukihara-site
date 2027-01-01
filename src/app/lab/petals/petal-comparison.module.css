@@ -1,0 +1,81 @@
+.lab {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #02050a;
+  color: #f4efe6;
+}
+
+.title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.scene.scene {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.divider {
+  position: absolute;
+  z-index: 50;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(244, 239, 230, 0.55);
+  pointer-events: none;
+}
+
+.divider span {
+  position: absolute;
+  top: 20px;
+  padding: 0 14px;
+  font-size: 0.8rem;
+}
+
+.divider span:first-child {
+  right: 0;
+}
+
+.divider span:last-child {
+  left: 0;
+}
+
+.controls {
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  width: min(92vw, 720px);
+  padding: 12px 20px;
+  background: rgba(2, 5, 10, 0.86);
+  transform: translateX(-50%);
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.85rem;
+}
+
+.controls input {
+  width: 120px;
+  height: 44px;
+  accent-color: #c83a48;
+}
+
+.controls input:focus-visible {
+  outline: 2px solid #f4efe6;
+  outline-offset: 2px;
+}

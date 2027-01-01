@@ -155,11 +155,6 @@ export function useHeroTimeline(rootRef: RefObject<HTMLElement | null>) {
           { opacity: 0.65, duration: 0.2 },
           0.28,
         )
-        .to(
-          q("[data-left-petals-after], [data-right-petals-after]"),
-          { opacity: 0.72, duration: 0.2 },
-          0.28,
-        )
         .to(q("[data-crimson-wash]"), { opacity: 0.18, duration: 0.2 }, 0.28)
         .to(q("[data-kanji-memory]"), { opacity: 0.025, yPercent: -8, duration: 0.18 }, 0.12)
         .to(q("[data-kanji-eclipse]"), { opacity: 0.08, scale: 1, duration: 0.2 }, 0.26)
@@ -197,6 +192,9 @@ export function useHeroTimeline(rootRef: RefObject<HTMLElement | null>) {
         .to(q("[data-hero-eclipse-curtain]"), { opacity: 0, duration: 0.12 }, curtainEnd)
         // Pads the timeline to exactly one unit.
         .set({}, {}, 1);
+
+      const petalSheets = q("[data-left-petals-after], [data-right-petals-after]");
+      if (petalSheets.length) timeline.to(petalSheets, { opacity: 0.72, duration: 0.2 }, 0.28);
 
       timeline.eventCallback("onUpdate", () => {
         const progress = timeline.progress();
