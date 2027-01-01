@@ -12,16 +12,16 @@ export type MotherMoonMemory = {
 };
 
 export const motherMoonAssets: Record<MotherMoonAssetCode, string> = {
-  M01: "/08-mother-moon/m01-mother-moon-hero.png",
-  M02: "/08-mother-moon/m02-mother-moon-forgetting.png",
-  M03: "/08-mother-moon/m03-memory-fragments-overlay.png",
-  M04: "/08-mother-moon/m04-tsukino-silhouette.png",
-  M05: "/08-mother-moon/m05-tsukino-eye-detail.png",
-  M06: "/08-mother-moon/m06-tsukino-hand-detail.png",
-  M07: "/08-mother-moon/m07-tsukino-eclipse-profile.png",
-  M08: "/08-mother-moon/m08-mother-moon-reflection.png",
-  M09: "/08-mother-moon/m09-forget-remember-divider.png",
-  M10: "/08-mother-moon/m10-section-closing-eclipse.png",
+  M01: "/08-mother-moon/m01-mother-moon-hero.webp",
+  M02: "/08-mother-moon/m02-mother-moon-forgetting.webp",
+  M03: "/08-mother-moon/m03-memory-fragments-overlay.webp",
+  M04: "/08-mother-moon/m04-tsukino-silhouette.webp",
+  M05: "/08-mother-moon/m05-tsukino-eye-detail.webp",
+  M06: "/08-mother-moon/m06-tsukino-hand-detail.webp",
+  M07: "/08-mother-moon/m07-tsukino-eclipse-profile.webp",
+  M08: "/08-mother-moon/m08-mother-moon-reflection.webp",
+  M09: "/08-mother-moon/m09-forget-remember-divider.webp",
+  M10: "/08-mother-moon/m10-section-closing-eclipse.webp",
 };
 
 const ptMemories: MotherMoonMemory[] = [
