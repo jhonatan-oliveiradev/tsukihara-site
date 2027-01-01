@@ -41,7 +41,7 @@ export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> 
     alt: "Katana de Akari",
   },
   K05: {
-    src: "/ruptura-separador.png",
+    src: "/ruptura-separador.webp",
     alt: "Fissuras do Kintsugi Lunar",
   },
   K06: {
@@ -49,23 +49,23 @@ export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> 
     alt: "Energia do Kintsugi Lunar",
   },
   K07: {
-    src: "/assets_hq/templo-hanamori_2.png",
+    src: "/assets_hq/templo-hanamori_2.webp",
     alt: "Templo de Hanamori fragmentado pelo Eclipse",
   },
   K08: {
-    src: "/assets_hq/templo-hanamori.png",
+    src: "/assets_hq/templo-hanamori.webp",
     alt: "Templo de Hanamori restaurado",
   },
   K09: {
-    src: "/assets_hq/templo-hanamori.png",
+    src: "/assets_hq/templo-hanamori.webp",
     alt: "Akari restaurando uma passagem fragmentada",
   },
   K10: {
-    src: "/assets_hq/mizukyo-cachoeiras.png",
+    src: "/assets_hq/mizukyo-cachoeiras.webp",
     alt: "Uma passagem oculta sendo revelada",
   },
   K11: {
-    src: "/assets_hq/kurogane-ruinas.png",
+    src: "/assets_hq/kurogane-ruinas.webp",
     alt: "Estruturas restauradas permitindo travessia",
   },
   K12: {
@@ -78,7 +78,7 @@ export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> 
     objectPosition: "50% 50%",
   },
   K14: {
-    src: "/assets_hq/Blood_Moon.png",
+    src: "/assets_hq/Blood_Moon.webp",
     alt: "Lua Carmesim",
   },
   K15: {
