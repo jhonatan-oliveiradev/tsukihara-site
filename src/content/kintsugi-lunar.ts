@@ -23,21 +23,21 @@ export type KintsugiAssetDefinition = {
 
 export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> = {
   K01: {
-    src: "/akari-details/akari_full_body.png",
+    src: "/akari-details/akari_full_body.webp",
     alt: "Akari em seu estado padrão",
     objectPosition: "50% 50%",
   },
   K02: {
-    src: "/akari-details/akari_exaltada.png",
+    src: "/akari-details/akari_exaltada.webp",
     alt: "Akari em seu estado Kintsugi Lunar",
     objectPosition: "50% 50%",
   },
   K03: {
-    src: "/akari-details/detail_02.png",
+    src: "/akari-details/detail_02.webp",
     alt: "Máscara Kitsune de Akari",
   },
   K04: {
-    src: "/akari-details/detail_03.png",
+    src: "/akari-details/detail_03.webp",
     alt: "Katana de Akari",
   },
   K05: {
@@ -73,7 +73,7 @@ export const kintsugiAssets: Record<KintsugiAssetCode, KintsugiAssetDefinition> 
     alt: "Akari em combate sob o Eclipse Carmesim",
   },
   K13: {
-    src: "/akari-details/akari_exaltada.png",
+    src: "/akari-details/akari_exaltada.webp",
     alt: "Akari completamente transformada em Kintsugi Lunar",
     objectPosition: "50% 50%",
   },
