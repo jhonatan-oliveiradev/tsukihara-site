@@ -25,6 +25,28 @@ Direção de arte, textos, imagens e estrutura dos capítulos não mudaram.
 | Troca de idioma recriava Lenis e entradas                                                                                     | Só recalcula os triggers                                                                                     |
 | "Enquanto" perdia a última letra em Mother Moon (390 e 820 px)                                                                | A máscara do título ganhou folga lateral e o `overflow` saiu; sem reflow                                     |
 
+## Eclipse da hero (2027-01-01)
+
+O eclipse cabia em ~130 px de rolagem, pouco mais de um passo de roda. Os beats foram escritos de 0 a
+1, mas a mesma timeline recebia o fechamento em posições até 12,5: `timeline.duration(10)` muda a
+velocidade, não a posição dos tweens.
+
+- **Partitura em rolagem real.** `HERO_ACTS` divide a hero em trânsito (2–50%), permanência carmesim
+  (50–56%), fechamento (56–70%) e ponte de memória (70–100%). A altura da hero não mudou.
+- **Roda do mouse.** A sombra avança em cerca de 11 passos de 100 px, antes 2, e volta igual. O `scrub`
+  caiu de 1,5 s para 0,35 s porque o Lenis já suaviza a roda.
+- **Cor sob a totalidade.** A lua troca de cor enquanto está coberta; as camadas noturnas só saem quando
+  as carmesins já são opacas.
+- **Um só fechamento.** A cortina nasce do tamanho e da posição da sombra em cada breakpoint. Saíram a
+  faixa preta concorrente e os `blur` animados.
+- **Mobile.** `overflow: hidden` em `.ix-story-overhaul` anulava o `position: sticky` até 680 px: a hero
+  saía da tela e deixava um vazio. A regra foi removida; altura e largura da página não mudaram.
+
+Linha de cima antes, linha de baixo depois, nos mesmos pontos de rolagem (0 a 1.480 px):
+
+![Eclipse da hero em 1440 px](assets/2026-12-31-motion/hero-eclipse-1440-before-after.jpg)
+![Eclipse da hero em 390 px](assets/2026-12-31-motion/hero-eclipse-390-before-after.jpg)
+
 ## Evidência
 
 Chromium headless com WebGL por software, builds servidos localmente. Mesmo script nos dois lados;
@@ -42,7 +64,7 @@ uma execução por cenário. Servem para comparar, não como números de produç
 O véu ainda leva cerca de 0,5 s para abrir depois do posicionamento.
 
 - Breakpoints: 1440×900, 820×1180 e 390×844, 13 seções cada, sem scroll horizontal nem erro de console.
-- `format:check`, `lint` (0 erros), `test:hero` (22), `test:remember` e build passam.
+- `format:check`, `lint` (0 erros), `test:hero` (26), `test:remember` e build passam.
 - Scripts dos QAs visuais do CI executados localmente: Hero, Akari, Memory Bridge e hitareas passam.
   **Kintsugi, Gameplay e Nine Realms falham com o mesmo erro na baseline** e já falhavam em PRs
   anteriores (contratos antigos, como `[data-pillar]`). Não foram alterados aqui.
@@ -53,11 +75,13 @@ O véu ainda leva cerca de 0,5 s para abrir depois do posicionamento.
 ## Limites e riscos
 
 - Sem teste em Safari, Firefox, aparelho físico ou leitor de tela real.
-- Desmontar o `ImmersiveWorld` é a decisão que mais merece revisão. Para reverter, monte o componente
+- Desmontar o `ImmersiveWorld` foi aprovado em 2027-01-01. Para reverter, monte o componente
   de novo em `immersive-experience.tsx` e ajuste `motion-contract.test.mjs`.
 
 ## Continuidade
 
+- Cruzar 980 px com a página aberta (ex.: girar um tablet) volta o scroll ao topo. Já ocorre na versão
+  publicada e não foi alterado.
 - Os PNGs do hero ainda respondem pela maior parte dos 46 MB; comprimir em AVIF/WebP é o próximo ganho.
 - Atualizar ou aposentar os três QAs visuais obsoletos.
 - Voltar de `/remember` passa pelo gateway de novo; mudar isso é decisão de produto.
