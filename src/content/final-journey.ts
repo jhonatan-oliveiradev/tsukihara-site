@@ -1,13 +1,13 @@
 import type { Locale } from "@/content/immersive-copy";
 
 export const finalJourneyAssets = {
-  hero: "/11-final/scenes/f01-akari-haku-mochi-horizon.png",
-  characters: "/11-final/characters/f02-akari-haku-mochi-back-transparent.png",
-  horizon: "/11-final/scenes/f03-tsukihara-final-horizon.png",
-  moon: "/11-final/environment/f04-final-moon.png",
-  foreground: "/11-final/environment/f05-final-foreground.png",
-  atmosphere: "/11-final/fx/f06-final-atmosphere-overlay.png",
-  ornament: "/11-final/fx/f07-footer-lunar-ornament.png",
+  hero: "/11-final/scenes/f01-akari-haku-mochi-horizon.webp",
+  characters: "/11-final/characters/f02-akari-haku-mochi-back-transparent.webp",
+  horizon: "/11-final/scenes/f03-tsukihara-final-horizon.webp",
+  moon: "/11-final/environment/f04-final-moon.webp",
+  foreground: "/11-final/environment/f05-final-foreground.webp",
+  atmosphere: "/11-final/fx/f06-final-atmosphere-overlay.webp",
+  ornament: "/11-final/fx/f07-footer-lunar-ornament.webp",
 } as const;
 
 export type FinalJourneyLink = {
