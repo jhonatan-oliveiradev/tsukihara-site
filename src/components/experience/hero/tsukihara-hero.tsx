@@ -102,7 +102,7 @@ export function TsukiharaHero({ copy, locale }: TsukiharaHeroProps) {
 
           <div className="th-hero-logo" data-hero-logo>
             <Image
-              src="/assets_hq/logotipo.png"
+              src="/assets_hq/logotipo.webp"
               alt="Tsukihara"
               width={520}
               height={293}
