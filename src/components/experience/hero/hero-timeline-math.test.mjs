@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   clamp01,
+  HERO_ACTS,
   HERO_ECLIPSE_BEATS,
   heroCopyPhase,
   phaseWeights,
@@ -55,4 +56,23 @@ test("hero copy follows visible eclipse contact, transit and crimson beats", () 
   assert.equal(heroCopyPhase((contact + crimson) / 2), "transit");
   assert.equal(heroCopyPhase(crimson - 0.001), "transit");
   assert.equal(heroCopyPhase(crimson), "crimson");
+});
+
+test("the eclipse is spread over the scroll instead of a single wheel notch", () => {
+  const [start, end] = HERO_ACTS.transit;
+  const runway = 2.6 * 900; // 360svh hero minus one viewport, at 900px
+  const wheelNotch = 100;
+
+  assert.ok(((end - start) * runway) / wheelNotch >= 10);
+  assert.ok(start * runway <= wheelNotch, "the first notch already moves the shadow");
+});
+
+test("hero acts hand over in order and end where the memory bridge begins", () => {
+  const { transit, crimsonHold, curtain } = HERO_ACTS;
+  const { contact, crimson } = HERO_ECLIPSE_BEATS;
+
+  assert.ok(transit[0] < contact && contact < crimson && crimson < transit[1]);
+  assert.equal(crimsonHold[0], transit[1]);
+  assert.equal(curtain[0], crimsonHold[1]);
+  assert.equal(curtain[1], HERO_ACTS.bridge[0]);
 });

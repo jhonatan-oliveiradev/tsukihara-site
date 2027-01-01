@@ -1229,10 +1229,6 @@
 }
 
 @media (max-width: 680px) {
-  .ix-story-overhaul {
-    overflow: hidden;
-  }
-
   .ix-hero-overhaul {
     min-height: 132svh;
   }

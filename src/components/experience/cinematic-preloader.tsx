@@ -2,23 +2,21 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { HERO_ASSETS } from "@/components/experience/hero/constants/hero-scene";
 
+/** Only what the first frame behind the curtains actually paints. */
 const imageAssets = [
   "/assets_hq/logotipo.png",
-  "/assets_hq/AKARI_NO_REI_CANONICAL_MODEL_V02.png",
-  "/assets_hq/templo-hanamori.png",
-  "/assets_hq/mizukyo-cachoeiras.png",
-  "/assets_hq/kurogane-ruinas.png",
-  "/parallax/tsukihara-blood-moon-eclipse.png",
-  "/parallax/tsukihara-distant-temple.png",
-  "/parallax/tsukihara-lunar-mist.png",
-  "/parallax/tsukihara-sakura-tree.png",
-  "/parallax/tsukihara-ground.png",
-  "/parallax/tsukihara-characters-web.png",
-  "/parallax/tsukihara-petals.png",
+  HERO_ASSETS.moonBefore,
+  HERO_ASSETS.mistBefore,
+  HERO_ASSETS.templeBefore,
+  HERO_ASSETS.groundBefore,
+  HERO_ASSETS.charactersBefore,
+  HERO_ASSETS.rightSakuraBefore,
 ];
 
-const fetchAssets = ["/models/japanese_temple/scene.gltf", "/models/crimson_katana/scene.gltf"];
+/** Long enough for the progress line to finish drawing itself (180ms in entry-gateway.css). */
+const PROGRESS_SETTLE_MS = 200;
 
 export type EntryGatewayPhase = "loading" | "entry" | "revealing";
 
@@ -51,7 +49,7 @@ export function CinematicPreloader({
   useEffect(() => {
     let cancelled = false;
     let loadedTimer: number | undefined;
-    const total = imageAssets.length + fetchAssets.length + 2;
+    const total = imageAssets.length + 1;
     let loaded = 0;
 
     const mark = () => {
@@ -76,12 +74,6 @@ export function CinematicPreloader({
         }),
     );
 
-    const fetchPromises = fetchAssets.map((src) =>
-      fetch(src, { cache: "force-cache" })
-        .catch(() => null)
-        .finally(mark),
-    );
-
     const audioPromise = new Promise<void>((resolve) => {
       const audio = document.createElement("audio");
       const done = () => {
@@ -95,27 +87,12 @@ export function CinematicPreloader({
       audio.load();
     });
 
-    const videoPromise = new Promise<void>((resolve) => {
-      const video = document.createElement("video");
-      const done = () => {
-        mark();
-        resolve();
-      };
-      video.preload = "metadata";
-      video.addEventListener("loadedmetadata", done, { once: true });
-      video.addEventListener("error", done, { once: true });
-      video.src = "/assets_hq/video_battle.mp4";
-      video.load();
+    Promise.allSettled([...imagePromises, audioPromise]).then(() => {
+      if (cancelled || announcedLoaded.current) return;
+      announcedLoaded.current = true;
+      setProgress(100);
+      loadedTimer = window.setTimeout(onLoaded, PROGRESS_SETTLE_MS);
     });
-
-    Promise.allSettled([...imagePromises, ...fetchPromises, audioPromise, videoPromise]).then(
-      () => {
-        if (cancelled || announcedLoaded.current) return;
-        announcedLoaded.current = true;
-        setProgress(100);
-        loadedTimer = window.setTimeout(onLoaded, 520);
-      },
-    );
 
     return () => {
       cancelled = true;

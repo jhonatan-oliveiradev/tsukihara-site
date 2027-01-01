@@ -69,7 +69,7 @@ export function CompanionsChapter({ locale }: { locale: Locale }) {
         <i className="ix-companions__moon-mark" />
       </div>
 
-      <div className="ix-companions__intro" data-reveal>
+      <div className="ix-companions__intro" data-reveal="sequence">
         <span className="ix-companions__eyebrow">{copy.eyebrow}</span>
         <h2>
           <JpRevealText jp={copy.introJp} text={copy.introTitle} locale={locale} duration={1100} />
@@ -168,7 +168,11 @@ export function CompanionsChapter({ locale }: { locale: Locale }) {
           })}
           <div className="ix-companions-panel">
             {activeCompanion ? (
-              <CompanionPanel companion={activeCompanion} locale={locale} />
+              <CompanionPanel
+                key={activeCompanion.label}
+                companion={activeCompanion}
+                locale={locale}
+              />
             ) : (
               <div className="ix-companions-panel__base">
                 <span>{copy.prompt}</span>
@@ -184,7 +188,7 @@ export function CompanionsChapter({ locale }: { locale: Locale }) {
       </div>
 
       <div className="ix-companions__mobile">
-        <div className="ix-companions-mobile__group" data-reveal>
+        <div className="ix-companions-mobile__group" data-reveal="aperture">
           <Image
             src={companionAssets.group}
             alt="Akari with Haku and Mochi"
@@ -211,7 +215,7 @@ export function CompanionsChapter({ locale }: { locale: Locale }) {
         </div>
 
         <div className="ix-companions-mobile__content" role="tabpanel">
-          <div className="ix-companions-mobile__visual">
+          <div key={mobileSelected} className="ix-companions-mobile__visual ix-state-in">
             <Image
               src={mobileCompanion.keyVisual}
               alt=""
@@ -227,7 +231,7 @@ export function CompanionsChapter({ locale }: { locale: Locale }) {
               className={`ix-companions-mobile__character is-${mobileSelected}`}
             />
           </div>
-          <CompanionPanel companion={mobileCompanion} locale={locale} />
+          <CompanionPanel key={mobileSelected} companion={mobileCompanion} locale={locale} />
         </div>
       </div>
 
@@ -242,7 +246,7 @@ export function CompanionsChapter({ locale }: { locale: Locale }) {
           />
           <div />
         </div>
-        <div className="ix-companions__closing-copy" data-reveal>
+        <div className="ix-companions__closing-copy" data-reveal="sequence">
           <span>{copy.eyebrow}</span>
           <h3>
             <JpRevealText

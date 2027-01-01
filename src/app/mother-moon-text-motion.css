@@ -19,7 +19,8 @@
 }
 
 .ix-mm [data-mm-title],
-.ix-mm [data-mm-title-block],
+/* The title block is masked by its clip-path; overflow would also cut words
+   wider than the 8ch measure ("Enquanto" lost its last letter). */
 .ix-mm [data-mm-side-title],
 .ix-mm [data-mm-closing-signature] {
   overflow: hidden;

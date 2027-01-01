@@ -86,7 +86,7 @@ export function KintsugiChapter({ copy, locale }: KintsugiChapterProps) {
             <JpRevealText jp={copy.threshold.titleJp} text={copy.threshold.title} locale={locale} />
           </h2>
           <p data-reveal>{copy.threshold.body}</p>
-          <div className="ix-kintsugi-choice" data-reveal>
+          <div className="ix-kintsugi-choice" data-reveal="seam">
             <span>RESTORE</span>
             <i />
             <span>REMEMBER</span>
