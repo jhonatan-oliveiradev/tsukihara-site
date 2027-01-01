@@ -47,6 +47,13 @@ Linha de cima antes, linha de baixo depois, nos mesmos pontos de rolagem (0 a 1.
 ![Eclipse da hero em 1440 px](assets/2026-12-31-motion/hero-eclipse-1440-before-after.jpg)
 ![Eclipse da hero em 390 px](assets/2026-12-31-motion/hero-eclipse-390-before-after.jpg)
 
+## Rotação e mudança de largura (2027-01-01)
+
+Cruzar 901 px com a página aberta reconstruía as cenas do `gsap.matchMedia` e deixava o scroll em 0.
+Restaurar pixels não bastaria: o mesmo ponto de Lost Memories fica em 39.892 px deitado e 73.146 px em
+pé. `reading-position.ts` guarda capítulo e progresso e os reencontra no novo layout. Em Hero, Akari,
+Gameplay e Lost Memories o progresso foi preservado em 1440→900, 1180↔820 e 844→390.
+
 ## Evidência
 
 Chromium headless com WebGL por software, builds servidos localmente. Mesmo script nos dois lados;
@@ -64,7 +71,7 @@ uma execução por cenário. Servem para comparar, não como números de produç
 O véu ainda leva cerca de 0,5 s para abrir depois do posicionamento.
 
 - Breakpoints: 1440×900, 820×1180 e 390×844, 13 seções cada, sem scroll horizontal nem erro de console.
-- `format:check`, `lint` (0 erros), `test:hero` (26), `test:remember` e build passam.
+- `format:check`, `lint` (0 erros), `test:hero` (30), `test:remember` e build passam.
 - Scripts dos QAs visuais do CI executados localmente: Hero, Akari, Memory Bridge e hitareas passam.
   **Kintsugi, Gameplay e Nine Realms falham com o mesmo erro na baseline** e já falhavam em PRs
   anteriores (contratos antigos, como `[data-pillar]`). Não foram alterados aqui.
@@ -80,8 +87,6 @@ O véu ainda leva cerca de 0,5 s para abrir depois do posicionamento.
 
 ## Continuidade
 
-- Cruzar 980 px com a página aberta (ex.: girar um tablet) volta o scroll ao topo. Já ocorre na versão
-  publicada e não foi alterado.
 - Os PNGs do hero ainda respondem pela maior parte dos 46 MB; comprimir em AVIF/WebP é o próximo ganho.
 - Atualizar ou aposentar os três QAs visuais obsoletos.
 - Voltar de `/remember` passa pelo gateway de novo; mudar isso é decisão de produto.

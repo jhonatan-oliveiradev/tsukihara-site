@@ -128,6 +128,11 @@ export const scrollDirector = {
     );
   },
 
+  /** Puts the page somewhere at once, for corrections the visitor should not perceive as travel. */
+  settle(y: number) {
+    jumpTo(clampToPage(y));
+  },
+
   /** Closes the veil while the router works. It never delays the navigation itself. */
   depart() {
     if (!veil || prefersReducedMotion()) return;

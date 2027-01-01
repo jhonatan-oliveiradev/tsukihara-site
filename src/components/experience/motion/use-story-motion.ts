@@ -4,6 +4,11 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import {
+  captureReadingPosition,
+  resolveReadingPosition,
+  type ReadingPosition,
+} from "@/components/experience/motion/reading-position";
 import { scrollDirector } from "@/components/experience/motion/scroll-director";
 
 type StoryMotionOptions = {
@@ -41,6 +46,74 @@ function useSmoothScroll(ready: boolean, veilRef: RefObject<HTMLElement | null>)
       lenis.destroy();
     };
   }, [ready, veilRef]);
+}
+
+/** Longer than ScrollTrigger's own 200ms resize debounce, so the last refresh is covered. */
+const RESIZE_SETTLE_MS = 320;
+const SCROLL_SETTLE_MS = 120;
+
+/**
+ * Chapters change height between layouts, and crossing a gsap.matchMedia breakpoint rebuilds the
+ * pinned scenes from the top of the page. Rotating a tablet must not lose the reader's place.
+ */
+function useReadingPosition(ready: boolean, rootRef: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!ready || !root) return;
+
+    let position: ReadingPosition | null = null;
+    let width = window.innerWidth;
+    let scrollTimer: number | undefined;
+    let resizeTimer: number | undefined;
+
+    const measure = () =>
+      gsap.utils.toArray<HTMLElement>("[data-section]", root).map((section) => {
+        const rect = section.getBoundingClientRect();
+        return { id: section.id, top: rect.top + window.scrollY, height: rect.height };
+      });
+    let settling = false;
+    const layoutChanged = () => settling || window.innerWidth !== width;
+
+    const capture = () => {
+      if (layoutChanged()) return;
+      position = captureReadingPosition(measure(), window.scrollY, window.innerHeight);
+    };
+    const restore = () => {
+      if (!position || !layoutChanged()) return;
+      const y = resolveReadingPosition(position, measure(), window.innerHeight);
+      if (y !== null) scrollDirector.settle(y);
+    };
+
+    const onScroll = () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(capture, SCROLL_SETTLE_MS);
+    };
+    const onResize = () => {
+      // Height-only changes, such as a collapsing mobile address bar, keep the layout as is.
+      if (!layoutChanged()) return;
+      settling = true;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        restore();
+        settling = false;
+        width = window.innerWidth;
+      }, RESIZE_SETTLE_MS);
+    };
+
+    capture();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    // Restoring on every refresh of the rebuild keeps the top of the page from flashing by.
+    ScrollTrigger.addEventListener("refresh", restore);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      ScrollTrigger.removeEventListener("refresh", restore);
+    };
+  }, [ready, rootRef]);
 }
 
 /**
@@ -152,6 +225,7 @@ export function useStoryMotion(
   { ready, locale, veilRef, onSection }: StoryMotionOptions,
 ) {
   useSmoothScroll(ready, veilRef);
+  useReadingPosition(ready, rootRef);
 
   useEffect(() => {
     if (!ready || !rootRef.current) return;
