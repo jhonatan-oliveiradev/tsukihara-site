@@ -207,7 +207,7 @@ export function NineRealmsMap({ locale, onExploreRealm }: NineRealmsMapProps) {
           <div className="ix-world-map__shadow" aria-hidden="true" />
           <div ref={objectRef} className="ix-world-map__object" style={focusMaskStyle}>
             <Image
-              src="/9_reinos_mapa_isometrico.png"
+              src="/9_reinos_mapa_isometrico.webp"
               alt="Mapa isométrico dos Nove Reinos de Tsukihara"
               width={1536}
               height={1024}
@@ -216,7 +216,7 @@ export function NineRealmsMap({ locale, onExploreRealm }: NineRealmsMapProps) {
             />
             {activeRealm && (
               <Image
-                src="/9_reinos_mapa_isometrico.png"
+                src="/9_reinos_mapa_isometrico.webp"
                 alt=""
                 aria-hidden="true"
                 width={1536}

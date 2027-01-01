@@ -102,7 +102,7 @@ export function TsukiharaHero({ copy, locale }: TsukiharaHeroProps) {
 
           <div className="th-hero-logo" data-hero-logo>
             <Image
-              src="/assets_hq/logotipo.png"
+              src="/assets_hq/logotipo.webp"
               alt="Tsukihara"
               width={520}
               height={293}
@@ -139,7 +139,7 @@ export function TsukiharaHero({ copy, locale }: TsukiharaHeroProps) {
 
         <div className="th-memory-bridge" data-memory-bridge aria-hidden="true">
           <div className="th-memory-temple" data-memory-temple>
-            <Image src="/assets_hq/templo-hanamori_2.png" alt="" fill sizes="100vw" />
+            <Image src="/assets_hq/templo-hanamori_2.webp" alt="" fill sizes="100vw" />
           </div>
           <div className="th-memory-haze" data-memory-haze />
           <div className="th-memory-copy" data-memory-copy>

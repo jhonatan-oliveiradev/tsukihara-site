@@ -6,18 +6,18 @@ import type {
 } from "@/components/experience/lost-memories/lost-memories-types";
 
 const assets = {
-  hanamori: "/09-lore-archives/letters/l01-hanamori-letter.png",
-  hinokagura: "/09-lore-archives/letters/l02-hinokagura-letter.png",
-  amahara: "/09-lore-archives/letters/l03-amahara-letter.png",
-  photographs: "/09-lore-archives/photographs/l04-spirit-photographs.png",
-  relics: "/09-lore-archives/relics/l05-memory-relics.png",
-  realms: "/09-lore-archives/records/l06-nine-realms-archive-map.png",
-  lunar: "/09-lore-archives/records/l07-lunar-observation-diagram.png",
-  black: "/09-lore-archives/records/l08-black-archive-document.png",
-  fragments: "/09-lore-archives/fx/l09-memory-fragments-overlay.png",
-  akari: "/09-lore-archives/records/l10-akari-memory-record.png",
-  table: "/09-lore-archives/backgrounds/l11-archive-table-background.png",
-  transition: "/09-lore-archives/fx/l12-forget-remember-transition.png",
+  hanamori: "/09-lore-archives/letters/l01-hanamori-letter.webp",
+  hinokagura: "/09-lore-archives/letters/l02-hinokagura-letter.webp",
+  amahara: "/09-lore-archives/letters/l03-amahara-letter.webp",
+  photographs: "/09-lore-archives/photographs/l04-spirit-photographs.webp",
+  relics: "/09-lore-archives/relics/l05-memory-relics.webp",
+  realms: "/09-lore-archives/records/l06-nine-realms-archive-map.webp",
+  lunar: "/09-lore-archives/records/l07-lunar-observation-diagram.webp",
+  black: "/09-lore-archives/records/l08-black-archive-document.webp",
+  fragments: "/09-lore-archives/fx/l09-memory-fragments-overlay.webp",
+  akari: "/09-lore-archives/records/l10-akari-memory-record.webp",
+  table: "/09-lore-archives/backgrounds/l11-archive-table-background.webp",
+  transition: "/09-lore-archives/fx/l12-forget-remember-transition.webp",
 } as const;
 
 const photoCrops = [

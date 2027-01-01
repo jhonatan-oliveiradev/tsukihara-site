@@ -22,7 +22,7 @@ export function KintsugiChapter({ copy, locale }: KintsugiChapterProps) {
       <div className="ix-kintsugi-stage" data-kintsugi-stage>
         <div className="ix-kintsugi-scene" aria-hidden="true">
           <Image
-            src="/assets_hq/templo-hanamori_2.png"
+            src="/assets_hq/templo-hanamori_2.webp"
             alt=""
             fill
             sizes="100vw"
@@ -30,7 +30,7 @@ export function KintsugiChapter({ copy, locale }: KintsugiChapterProps) {
           />
           <div className="ix-kintsugi-restored" data-kintsugi-restored>
             <Image
-              src="/assets_hq/templo-hanamori.png"
+              src="/assets_hq/templo-hanamori.webp"
               alt=""
               fill
               sizes="100vw"
@@ -73,7 +73,7 @@ export function KintsugiChapter({ copy, locale }: KintsugiChapterProps) {
         </div>
 
         <div className="ix-kintsugi-entry-veil" data-kintsugi-entry-veil aria-hidden="true">
-          <Image src="/ruptura-separador.png" alt="" fill sizes="112vw" />
+          <Image src="/ruptura-separador.webp" alt="" fill sizes="112vw" />
         </div>
 
         <div className="ix-kintsugi-copy">

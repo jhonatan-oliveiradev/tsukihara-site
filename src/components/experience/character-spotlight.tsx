@@ -16,7 +16,7 @@ type CharacterSpotlightProps = {
 
 const mosaicTiles = Array.from(
   { length: 6 },
-  (_, index) => `/akari-details/detail_0${index + 1}.png`,
+  (_, index) => `/akari-details/detail_0${index + 1}.webp`,
 );
 
 const narrative = {
@@ -341,7 +341,7 @@ export function CharacterSpotlight({ locale }: CharacterSpotlightProps) {
         <div className="akari-intro__visual" data-akari-intro-visual>
           <div className="akari-intro__halo" aria-hidden="true" />
           <Image
-            src="/akari-details/akari_focus.png"
+            src="/akari-details/akari_focus.webp"
             alt="Akari no Rei"
             fill
             quality={100}
@@ -349,7 +349,7 @@ export function CharacterSpotlight({ locale }: CharacterSpotlightProps) {
             className="akari-intro__focus"
           />
           <Image
-            src="/akari-details/akari_full_body.png"
+            src="/akari-details/akari_full_body.webp"
             alt=""
             fill
             quality={100}
@@ -377,7 +377,7 @@ export function CharacterSpotlight({ locale }: CharacterSpotlightProps) {
         </div>
         <blockquote data-akari-reveal>“{beat.quote}”</blockquote>
         <div className="akari-editorial__relic" aria-hidden="true">
-          <Image src="/akari-details/detail_06.png" alt="" fill quality={100} sizes="28vw" />
+          <Image src="/akari-details/detail_06.webp" alt="" fill quality={100} sizes="28vw" />
         </div>
       </div>
 
@@ -471,7 +471,7 @@ export function CharacterSpotlight({ locale }: CharacterSpotlightProps) {
 
       <div className="akari-closing" data-akari-release>
         <div className="akari-closing__portrait" aria-hidden="true">
-          <Image src="/akari-details/akari_exaltada.png" alt="" fill quality={100} sizes="55vw" />
+          <Image src="/akari-details/akari_exaltada.webp" alt="" fill quality={100} sizes="55vw" />
         </div>
         <div className="akari-closing__copy">
           <span lang="ja" data-akari-reveal>
