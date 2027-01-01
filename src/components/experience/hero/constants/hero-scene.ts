@@ -10,6 +10,12 @@ export const HERO_SCROLL_DISTANCE = {
   reduced: 1.35,
 } as const;
 
+export type HeroPetalArt = "sheets" | "canvas";
+
+/** Painted sheets stay the default until the canvas pilot is approved. */
+export const HERO_PETAL_ART: HeroPetalArt =
+  process.env.NEXT_PUBLIC_HERO_PETALS === "canvas" ? "canvas" : "sheets";
+
 export const HERO_PHASES = {
   serenityEnd: 0.12,
   omenEnd: 0.28,
