@@ -29,12 +29,12 @@ export type CompanionsCopy = {
 };
 
 const assets = {
-  group: "/06-companions/group/c03-akari-haku-mochi-group.png",
-  haku: "/06-companions/characters/c01-haku-character.png",
-  mochi: "/06-companions/characters/c02-mochi-character.png",
-  hakuScene: "/06-companions/scenes/c04-haku-traversal-key-visual.png",
-  mochiScene: "/06-companions/scenes/c05-mochi-memory-key-visual.png",
-  closing: "/06-companions/scenes/c06-akari-haku-hero-flight.png",
+  group: "/06-companions/group/c03-akari-haku-mochi-group.webp",
+  haku: "/06-companions/characters/c01-haku-character.webp",
+  mochi: "/06-companions/characters/c02-mochi-character.webp",
+  hakuScene: "/06-companions/scenes/c04-haku-traversal-key-visual.webp",
+  mochiScene: "/06-companions/scenes/c05-mochi-memory-key-visual.webp",
+  closing: "/06-companions/scenes/c06-akari-haku-hero-flight.webp",
 } as const;
 
 export const companionAssets = assets;

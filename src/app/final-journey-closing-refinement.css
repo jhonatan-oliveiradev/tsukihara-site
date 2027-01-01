@@ -67,7 +67,7 @@
   background:
     radial-gradient(circle at 72% 18%, rgb(119 84 58 / 0.1), transparent 27%),
     linear-gradient(180deg, rgb(1 1 2 / 0.04) 0%, rgb(1 1 2 / 0.56) 30%, #010102 80%, #000 100%),
-    url("/11-final/scenes/f03-tsukihara-final-horizon.png") center 18% / cover no-repeat;
+    url("/11-final/scenes/f03-tsukihara-final-horizon.webp") center 18% / cover no-repeat;
 }
 
 .ix-final-footer::before {

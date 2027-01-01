@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import type { CSSProperties } from "react";
 import { ArchiveRealmRecords } from "@/components/experience/lost-memories/archive-realm-records";
 import {

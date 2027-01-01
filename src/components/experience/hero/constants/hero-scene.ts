@@ -10,6 +10,12 @@ export const HERO_SCROLL_DISTANCE = {
   reduced: 1.35,
 } as const;
 
+export type HeroPetalArt = "sheets" | "canvas";
+
+/** Painted sheets stay the default until the canvas pilot is approved. */
+export const HERO_PETAL_ART: HeroPetalArt =
+  process.env.NEXT_PUBLIC_HERO_PETALS === "canvas" ? "canvas" : "sheets";
+
 export const HERO_PHASES = {
   serenityEnd: 0.12,
   omenEnd: 0.28,
@@ -20,23 +26,23 @@ export const HERO_PHASES = {
 } as const;
 
 export const HERO_ASSETS = {
-  moonBefore: "/hero-elements/moon-before.png",
-  moonAfter: "/hero-elements/moon-after.png",
-  templeBefore: "/hero-elements/temple-before.png",
-  templeAfter: "/hero-elements/temple-after.png",
-  mistBefore: "/hero-elements/mist-before.png",
-  mistAfter: "/hero-elements/mist-after.png",
-  mistCrimson: "/hero-elements/mist-2-after.png",
-  groundBefore: "/hero-elements/ground-before.png",
-  groundAfter: "/hero-elements/ground-after.png",
-  charactersBefore: "/hero-elements/characters-before.png",
-  charactersAfter: "/hero-elements/characters-after.png",
-  leftSakuraAfter: "/hero-elements/left-sakura-tree-after.png",
-  rightSakuraBefore: "/hero-elements/right-sakura-tree-before.png",
-  rightSakuraAfter: "/hero-elements/right-sakura-tree-after.png",
-  leftPetalsBefore: "/hero-elements/left-petals-before.png",
-  leftPetalsAfter: "/hero-elements/left-petals-after.png",
-  rightPetalsAfter: "/hero-elements/right-petals-after.png",
+  moonBefore: "/hero-elements/moon-before.webp",
+  moonAfter: "/hero-elements/moon-after.webp",
+  templeBefore: "/hero-elements/temple-before.webp",
+  templeAfter: "/hero-elements/temple-after.webp",
+  mistBefore: "/hero-elements/mist-before.webp",
+  mistAfter: "/hero-elements/mist-after.webp",
+  mistCrimson: "/hero-elements/mist-2-after.webp",
+  groundBefore: "/hero-elements/ground-before.webp",
+  groundAfter: "/hero-elements/ground-after.webp",
+  charactersBefore: "/hero-elements/characters-before.webp",
+  charactersAfter: "/hero-elements/characters-after.webp",
+  leftSakuraAfter: "/hero-elements/left-sakura-tree-after.webp",
+  rightSakuraBefore: "/hero-elements/right-sakura-tree-before.webp",
+  rightSakuraAfter: "/hero-elements/right-sakura-tree-after.webp",
+  leftPetalsBefore: "/hero-elements/left-petals-before.webp",
+  leftPetalsAfter: "/hero-elements/left-petals-after.webp",
+  rightPetalsAfter: "/hero-elements/right-petals-after.webp",
   lantern: "/secret-pathways-assets/foreground/png/stone-lantern.webp",
   stones: "/secret-pathways-assets/foreground/png/basalt-stones.webp",
   grass: "/secret-pathways-assets/foreground/png/tall-grass.webp",
