@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { HERO_ASSETS, HERO_DEPTH } from "@/components/experience/hero/constants/hero-scene";
 
 export function FramingLayer() {

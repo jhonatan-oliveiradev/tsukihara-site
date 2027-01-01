@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 
 const LensDistortion = dynamic(
   () => import("@paper-design/shaders-react").then((module) => module.LensDistortion),

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { JpRevealText } from "@/components/experience/jp-reveal-text";
 import {

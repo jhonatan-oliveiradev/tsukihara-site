@@ -1,0 +1,8 @@
+desktop portal 21.0s 100.2MB concluidos falhas 2
+celular portal 46.5s 94.7MB concluidos falhas 2
+desktop portal 20.7s 100.2MB concluidos falhas 2
+celular portal 46.0s 94.7MB concluidos falhas 2
+desktop portal 20.8s 100.2MB concluidos falhas 2
+celular portal 46.0s 94.7MB concluidos falhas 2
+desktop pagina 163 imagens 337.4MB pendentes 0 falhas 3
+celular pagina 145 imagens 301.9MB pendentes 0 falhas 4

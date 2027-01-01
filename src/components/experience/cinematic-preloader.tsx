@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useEffect, useRef, useState } from "react";
 import { HERO_ASSETS } from "@/components/experience/hero/constants/hero-scene";
+import { currentImageSource } from "@/components/shared/mobile-image-source";
 
 /** Only what the first frame behind the curtains actually paints. */
 const imageAssets = [
@@ -70,7 +71,7 @@ export function CinematicPreloader({
             mark();
             resolve();
           };
-          image.src = src;
+          image.src = currentImageSource(src);
         }),
     );
 

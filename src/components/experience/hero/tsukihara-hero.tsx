@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/shared/art-image";
 import { useRef } from "react";
 import { HeroCamera } from "@/components/experience/hero/hero-camera";
 import { HeroScene } from "@/components/experience/hero/hero-scene";
